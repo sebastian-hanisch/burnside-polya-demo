@@ -96,7 +96,7 @@ def test_pair_cycles_against_the_action_on_pairs():
 
 
 def test_graph_counts_against_all_elements_orbits_and_known_sequence():
-    known = [1, 1, 2, 4, 11, 34, 156, 1044, 12346, 274668, 12005168]        # aus dem Gedächtnis (A000088)
+    known = [1, 1, 2, 4, 11, 34, 156, 1044, 12346, 274668, 12005168]        # OEIS A000088 (n = 0 bis 10)
     assert [A.graphs_polya(n) for n in range(0, 11)] == known
     for n in range(0, 8):
         assert A.graphs_by_all_elements(n) == A.graphs_polya(n)

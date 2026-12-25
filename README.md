@@ -44,7 +44,7 @@ Jede Zahl steht in `tests/test_claims.py`, `tests/test_algorithm.py`, `tests/tes
 | Näherung k^n/(2n), Armbänder k = 2 | n = 6: −59,0 %; 8: −46,7 %; 10: −34,4 %; 12: −23,8 %; 16: −9,0 %; 20: −2,95 %; 30: −0,14 % |
 | Untere Schranke | n·Bahnen ≥ k^n für alle n < 40 und k = 2, 3, 5 (ganzzahlig); Gleichheit bei k = 2 nur für n = 1 |
 | Pólya mit Gewicht | binäre Halsketten n = 8 nach Zahl der Einsen: 1, 1, 4, 7, 10, 7, 4, 1, 1 (Summe 36); 3×3-Brett mit allen acht Symmetrien nach Zahl der schwarzen Felder: 1, 3, 8, 16, 23, 23, 16, 8, 3, 1 (Summe 102); beides gleich dem Aufzählen, die Halsketten für n = 1 bis 12 |
-| Graphen auf n Knoten bis auf Umbenennen | n = 1 bis 10: 1, 2, 4, 11, 34, 156, 1.044, 12.346, 274.668, 12.005.168 (gleich der Folge aus dem Gedächtnis und der Summe über alle Permutationen bis n = 7 und dem Aufzählen bis n = 6); Zyklentypen n = 5, 8, 10, 15, 20, 30: 7, 22, 42, 176, 627, 5.604 gegen 120, 40.320, 3.628.800, 1,3·10¹², 2,4·10¹⁸, 2,7·10³² Permutationen |
+| Graphen auf n Knoten bis auf Umbenennen | n = 1 bis 10: 1, 2, 4, 11, 34, 156, 1.044, 12.346, 274.668, 12.005.168 (gleich [OEIS A000088](https://oeis.org/A000088), bis n = 7 auch gleich der Summe über alle Permutationen und bis n = 6 gleich dem Aufzählen); Zyklentypen n = 5, 8, 10, 15, 20, 30: 7, 22, 42, 176, 627, 5.604 gegen 120, 40.320, 3.628.800, 1,3·10¹², 2,4·10¹⁸, 2,7·10³² Permutationen |
 | Graphen: exakt / (2^C(n,2)/n!) | n = 2 bis 10: 2,000, 3,000, 4,125, 3,984, 3,428, 2,509, 1,854, 1,450, 1,238; n = 12: 1,0717, 15: 1,0131, 20: 1,0007, 30: 1,000002 |
 | Beschriftet gegen unbeschriftet | Mittel von 1/\|Aut\| = 2^C(n,2)/(n!·Bahnen), exakt in Brüchen: n = 2 bis 6: 1/2, 1/3, 8/33, 64/255, 512/1755 |
 | Wurzelbäume ohne Reihenfolge | Pólya über den Zyklenindex der symmetrischen Gruppen gleich der Euler-Transformation: 1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 1.842, 4.766 (n = 1 bis 12) |
@@ -52,8 +52,8 @@ Jede Zahl steht in `tests/test_claims.py`, `tests/test_algorithm.py`, `tests/tes
 
 ## Ehrliche Grenzen
 
-- **Literaturwerte aus dem Gedächtnis:** Die Folge der Graphen (A000088) und die Zahlen von Dinitz u. a. (K₁₀: 396, K₁₂: 526.915.620 Bahnen) wurden nicht an einer Quelle gelesen. Die Graphen-Folge steht bis n = 7 auf zwei Wegen (Summe über alle Permutationen, Aufzählen bis n = 6); die Dinitz-Zahlen kommen nur im Text vor und werden nicht gerechnet oder getestet.
-- **Nur diese Gruppen:** zyklisch, dihedral, die Symmetrien des Quadrats und die symmetrische Gruppe (Graphen, Spielpläne); weitere Symmetrien (Tausch von Heim und Auswärts, Zeitspiegelung bei Turnierplänen, Tausch der Farben) ändern die Zahlen und werden nicht gezählt.
+- **Literaturwerte:** Die Zahlen für 10 und 12 Teams (396 und 526.915.620 Bahnen) stammen aus [OEIS A000474](https://oeis.org/A000474) (dort zitiert: Dinitz, Garnick und McKay 1994); sie kommen nur im Text vor und werden nicht gerechnet oder getestet.
+- **Nur diese Gruppen:** zyklisch, dihedral, die Symmetrien des Quadrats und die symmetrische Gruppe (Graphen, Spielpläne); weitere Symmetrien werden nicht gezählt. Der Tausch der Farben würde die Zahlen bei Ketten und Brettern ab zwei Farben ändern; Tausch von Heim und Auswärts und Zeitspiegelung wirken auf die gezählten Spielpläne nicht (ungeordnete Runden, kein Heimrecht) und zählen erst in einem Modell mit Heimrecht oder geordneten Runden.
 - **Die Näherung ist eine Messung bis n = 60 (Ketten) und 30 (Graphen):** die Aussage über den kleinsten Primteiler ist eine Messung und eine Erklärung aus der Formel, kein Satz.
 - **Aufzählen als Gegenprobe ist begrenzt** (300.000 Färbungen; Graphen n ≤ 6; Spielpläne bis 8 Teams); darüber stehen nur die Formeln.
 - **Spielpläne:** ungeordnete Runden, ohne Heimrecht; mit geordneten Runden (n − 1)!-mal so viele.
@@ -98,6 +98,11 @@ Jede Zahl steht in `tests/test_claims.py`, `tests/test_algorithm.py`, `tests/tes
 - **Zyklenindex für Spezies (Joyal), Pólya-Redfield-Satz mit Farbgruppen, chemische Isomere, unendliche Gruppen:** nicht Teil der Demo.
 - **Gleichverteilt aus den Bahnen ziehen (Pólya-Sampler):** Stück 10 hat das Ziehen ohne Symmetrie behandelt; die Verbindung ist nicht Teil dieses Stücks.
 - **Verwandte Demos:** `round-robin-demo` und `double-round-robin-demo` (ein Plan nach der Zirkelmethode), `multimengen-partitionen-demo` (Euler-Transformation), `beschriftete-strukturen-demo` (Zyklen, beschriftet gegen unbeschriftet), `zaehlen-nach-parameter-demo` (Gewicht); nur Verweise.
+
+## Literatur
+
+- M. T. Keller, W. T. Trotter: [*Applied Combinatorics*](https://www.rellek.net/book/s_polya_burnside.html), Kapitel 15, mit Burnside, Pólya und Graphen bis auf Umbenennen.
+- [OEIS A000088](https://oeis.org/A000088) (Graphen auf n Knoten) und [OEIS A000474](https://oeis.org/A000474) (1-Faktorisierungen von K₂ₙ bis auf Umbenennen).
 
 ## Lokal ausführen
 

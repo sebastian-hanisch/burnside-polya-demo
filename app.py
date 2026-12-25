@@ -242,7 +242,7 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Die Gruppe ist bekannt und klein genug** | Burnside über alle Elemente ist nur für kleine Gruppen möglich (die App rechnet bei den Graphen nur bis {C.GRAPH_ALL_ELEMENTS_MAX}! = 40.320 Permutationen); darüber rechnet der Zyklenindex in $p(n)$ Summanden. | Experiment 4 |
-| **Die Symmetrie ist die einzige** | Gezählt werden Bahnen genau dieser Gruppe; weitere Symmetrien (Heim- und Auswärtstausch, Zeitspiegelung bei Turnierplänen, Tausch der Farben) ändern die Zahl. | – |
+| **Die Symmetrie ist die einzige** | Gezählt werden Bahnen genau dieser Gruppe; weitere Symmetrien können die Zahl ändern, so der Tausch der Farben bei Ketten und Brettern ab zwei Farben. Heim- und Auswärtstausch und Zeitspiegelung wirken auf die gezählten Spielpläne nicht (ungeordnete Runden, kein Heimrecht); sie zählen erst in einem Modell mit Heimrecht oder geordneten Runden. | – |
 | **Die Näherung Gesamtzahl durch Gruppengröße ist gut** | Sie ist nur eine untere Schranke; der Fehler hängt von den Teilern von n ab (n = 12 schlechter als 11 und 13) und ist bei Armbändern und Spielplänen viel größer, bei Graphen bis etwa n = 15 größer. | Experiment 2 |
 | **Aufzählen als Gegenprobe** | Nur bis {big_text(C.ENUM_LIMIT)} Färbungen, bei Graphen nur bis n = {C.GRAPH_ENUM_MAX} und bei den Spielplänen nur bis 8 Teams; darüber stehen nur die Formeln (gerechnet, nicht gegengeprüft). | – |
 | **Spielpläne mit Reihenfolge und Heimrecht** | Gezählt werden die Pläne mit ungeordneten Runden und ohne Heimrecht; mit geordneten Runden sind es (n − 1)! mal so viele. Die Zahl der Pläne für 10 und 12 Teams (396 und 526.915.620 Bahnen) steht nur in der Literatur und wird hier nicht gerechnet. | `round-robin-demo` |
@@ -267,11 +267,10 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Untere Schranke.** Aus Burnside folgt $|X/G| \ge |X|/|G|$ (die Identität trägt $|X|$ bei, alle anderen Beiträge sind nicht negativ), mit Gleichheit genau, wenn nur die Identität Fixpunkte hat.
 
-**Literatur** (Titel und Fundstelle aus dem Gedächtnis, nicht eingesehen).
-G. Pólya: *Kombinatorische Anzahlbestimmungen für Gruppen, Graphen und chemische Verbindungen*, Acta Mathematica 68, 1937, S. 145–254.
-W. Burnside: *Theory of Groups of Finite Order*, Cambridge University Press, 1897 (das Lemma, das schon früher bei Cauchy und Frobenius stand).
-F. Harary und E. M. Palmer: *Graphical Enumeration*, Academic Press, 1973 (Graphen über Zyklentypen).
-J. H. Dinitz, D. K. Garnick und B. D. McKay: *There are 526,915,620 nonisomorphic one-factorizations of K₁₂*, Journal of Combinatorial Designs 2, 1994, S. 273–285.
+**Literatur.**
+M. T. Keller und W. T. Trotter: [*Applied Combinatorics*](https://www.rellek.net/book/s_polya_burnside.html), Kapitel 15, mit Burnside, Pólya und Graphen bis auf Umbenennen. Dort auch: Das Lemma ist älter als Burnsides Buch, Frobenius kannte es, Cauchy weitgehend.
+
+[OEIS A000088](https://oeis.org/A000088): Graphen auf n Knoten bis auf Umbenennen. [OEIS A000474](https://oeis.org/A000474): 1-Faktorisierungen von K₂ₙ bis auf Umbenennen (396 für 10 Teams, 526.915.620 für 12; dort zitiert: Dinitz, Garnick und McKay, Journal of Combinatorial Designs 2, 1994).
         """
     )
 
